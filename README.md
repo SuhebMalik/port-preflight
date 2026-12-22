@@ -2,11 +2,15 @@
 
 Catch mismatched URLs and duplicate ports in a local development stack before starting any servers. Runs on Node.js 22+ with no packages to install.
 
+**[Try the five-minute test and share your results on GitHub](https://github.com/SuhebMalik/port-preflight/issues/1)** · [Download the source](https://github.com/SuhebMalik/port-preflight/archive/refs/heads/main.zip) · [Watch the 20-second demo](https://github.com/SuhebMalik/port-preflight/releases/download/v0.2.0/Port-Preflight-Demo.mp4)
+
 Imagine your API moved to port 3001. Your frontend still calls port 3000 and your API expects the browser on yesterday’s port. Both processes can start successfully while every request fails.
 
 ## Try it in a minute
 
-From the repository root, run the intentionally broken chat example.
+Extract the ZIP and open the directory containing `check.mjs`. To try the challenge without seeing the answer, [open the test instructions](https://github.com/SuhebMalik/port-preflight/issues/1) first.
+
+For a guided example, run the intentionally broken chat configuration.
 
 ```sh
 node check.mjs examples/chat/ports.json
@@ -107,6 +111,8 @@ The tool reads .env files using Node’s built-in `parseEnv`. It compares declar
 
 ## Development
 
-Run `node --test` from a fresh checkout. Tests rely on the checked-in broken chat fixture, so make any practice edits in a separate copy. See [CONTRIBUTING.md](CONTRIBUTING.md) for the regression-test workflow.
+Use `node check.mjs --version` to identify the build when reporting a problem. If installed locally, use `npm exec --offline -- port-preflight --version`.
+
+Run `npm run check` for the three passing examples or `node --test` for the full suite from a clean source checkout. Tests rely on the checked-in broken chat fixture, so make any practice edits in a separate copy. See [CONTRIBUTING.md](CONTRIBUTING.md) for the regression-test workflow.
 
 [MIT licence](LICENSE)

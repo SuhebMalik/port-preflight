@@ -9,6 +9,7 @@ import { inspectRuntime } from './runtime.mjs';
 
 const help = `Usage: port-preflight [ports.json] [--available | --health] [--json]
        port-preflight --compose <resolved.json or -> [--available] [--json]
+--version    Print the installed version. Also accepts -v.
 --available  Try binding each configured TCP port on 127.0.0.1 and release it.
 --health     GET declared local health paths with a 1.5 second timeout.
 Checks local TCP ports and links defined in a JSON service map.
@@ -78,7 +79,11 @@ function loadMap(file) {
 }
 
 function localPort(value) {
-  if (!value || !/^(?:https?|wss?):\/\//i.test(value)) return null;
+  // WHATWG URL parsing silently repairs some typos. A configuration checker
+  // should report those instead of accepting an unintended default port.
+  if (!value || /[\\\u0000-\u001f\u007f]/.test(value)) return null;
+  const authority = value.match(/^(?:https?|wss?):\/\/([^/?#]+)/i)?.[1];
+  if (!authority || authority.endsWith(':')) return null;
   try {
     const url = new URL(value);
     if (!['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) return null;
@@ -153,7 +158,7 @@ export function check(file) {
 }
 
 function inspectCompose(file) {
-  const raw = file === '-' ? readFileSync(0, 'utf8') : readText(file, 'the Compose JSON file');
+  const raw = file === '-' ? readFileSync(0, 'utf8').replace(/^\uFEFF/, '') : readText(file, 'the Compose JSON file');
   try {
     const entries = composePorts(JSON.parse(raw));
     const problems = duplicates(entries);
@@ -189,6 +194,13 @@ async function main(args) {
   const health = args.includes('--health');
   const paths = args.filter(a => !['--compose', '--json', '--available', '--health'].includes(a));
   try {
+    if (args.includes('--version') || args.includes('-v')) {
+      requireInput(args.every(arg => ['--json', '-v', '--version'].includes(arg)),
+        'Use --version alone or with --json.');
+      const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+      console.log(json ? JSON.stringify({ version }) : version);
+      return 0;
+    }
     requireInput(!(health && (available || compose)), 'Use --health only with a service map and without --available.');
     requireInput(paths.length <= 1 && (!paths[0]?.startsWith('-') || (compose && paths[0] === '-')) &&
       (!compose || paths.length === 1), 'Invalid arguments. Run node check.mjs --help.');
