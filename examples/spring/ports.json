@@ -1,0 +1,9 @@
+{
+  "web": { "env": "web.env.example", "links": { "API_URL": "api" } },
+  "api": {
+    "env": "application.properties",
+    "required": ["spring.application.name"],
+    "links": { "web.origin": "web" },
+    "health": "/actuator/health"
+  }
+}
