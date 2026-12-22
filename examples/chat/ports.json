@@ -1,0 +1,4 @@
+{
+  "web": { "env": "web.env.example", "links": { "VITE_API_URL": "api", "VITE_SOCKET_URL": "api" } },
+  "api": { "env": "api.env.example", "links": { "CLIENT_ORIGIN": "web" } }
+}
