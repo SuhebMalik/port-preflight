@@ -1,0 +1,11 @@
+{
+  "web": { "env": "stack.env.example", "port": "WEB_PORT", "links": {
+    "AUTH_URL": "auth", "UPLOAD_URL": "upload", "USER_URL": "user",
+    "JOB_URL": "job", "PAYMENT_URL": "payment"
+  } },
+  "auth": { "env": "stack.env.example", "port": "AUTH_PORT" },
+  "upload": { "env": "stack.env.example", "port": "UPLOAD_PORT" },
+  "user": { "env": "stack.env.example", "port": "USER_PORT" },
+  "job": { "env": "stack.env.example", "port": "JOB_PORT" },
+  "payment": { "env": "stack.env.example", "port": "PAYMENT_PORT" }
+}
