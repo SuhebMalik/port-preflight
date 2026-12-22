@@ -1,0 +1,29 @@
+{
+  "name": "port-preflight",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Check local service ports and client URLs before starting a development stack.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node check.mjs examples/hiring/ports.json",
+    "check": "node check.mjs"
+  },
+  "bin": {
+    "port-preflight": "./check.mjs"
+  },
+  "files": [
+    "check.mjs",
+    "compose.mjs",
+    "runtime.mjs",
+    "examples/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SuhebMalik/port-preflight.git"
+  }
+}
